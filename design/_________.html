@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>챗봇 입력 페이지 — 학습 상담 챗봇</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d9ab35f610fe62a3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1868DB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F54BD',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#48245D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F8EEFE',
+        'on-secondary-container': '#48245D',
+        'purple-accent': '#BF63F3',
+        'orange-accent': '#FF613D',
+        'warning': '#A26B00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFFFFF',
+        'on-background': '#292A2E',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#E9F2FE',
+        'surface-container': '#EFF0FF',
+        'surface-container-high': '#F8EEFE',
+        'on-surface': '#292A2E',
+        'on-surface-variant': '#5C5F67',
+        'outline': '#6C6F77',
+        'outline-variant': '#8FB8F6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '44px',
+        'xl': '44px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '36px',
+        'section': '56px',
+        'page-margin': '36px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['63px', { lineHeight: '65px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '50px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '41px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['25px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- 상단 헤더 -->
+    <header class="w-full border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../main-page/MainPage.html" class="flex items-center gap-gutter-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">학습 상담 챗봇</span>
+        </a>
+
+        <nav aria-label="주요 메뉴" class="flex items-center gap-gutter-lg">
+          <a href="../main-page/MainPage.html" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface hover:text-primary py-1 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">홈</a>
+          <a href="ChatbotInput.html" aria-current="page" data-design-text-token="label-lg" class="font-body text-label-lg text-primary border-b-2 border-primary py-1 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">챗봇상담</a>
+          <a href="../user-info/UserInfoManagement.html" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface hover:text-primary py-1 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">회원정보 관리</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 챗봇 대화 및 입력 컨테이너 -->
+    <main class="flex-1 flex flex-col max-w-3xl w-full mx-auto px-page-margin py-gutter-xl gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">학습 상담 대화</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">학습 목표, 시간 관리, 과목별 공부법 등 궁금한 내용을 입력해 주세요.</p>
+        </div>
+      </div>
+
+      <!-- 대화 영역 (Chat conversation area) -->
+      <section aria-label="대화 영역" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex-1 rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg min-h-96">
+        <div id="chat-messages" class="flex flex-col gap-gutter-lg">
+          <!-- 챗봇 메시지 1 -->
+          <div class="flex items-start gap-gutter-md max-w-xl">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+            </span>
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">학습 상담 챗봇</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                안녕하세요! 오늘 어떤 학습 고민을 함께 나누고 싶으신가요? 시험 대비 계획이나 집중력 관리 등 편하게 질문해 주세요.
+              </p>
+            </div>
+          </div>
+
+          <!-- 사용자 메시지 1 -->
+          <div class="flex items-start justify-end gap-gutter-md self-end max-w-xl">
+            <div class="rounded-lg bg-primary text-on-primary px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary text-pretty">
+                기말고사가 3주 남았는데, 여러 과목을 균형 있게 복습하는 주간 학습 계획을 어떻게 세우면 좋을까요?
+              </p>
+            </div>
+          </div>
+
+          <!-- 챗봇 메시지 2 -->
+          <div class="flex items-start gap-gutter-md max-w-xl">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+            </span>
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">학습 상담 챗봇</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                3주 전이라면 1주차에는 핵심 개념 정리, 2주차에는 기출 및 연습 문제 풀이, 3주차에는 오답 복습에 집중하는 3단계 구성이 효과적입니다. 현재 가장 부담이 큰 과목부터 말씀해 주시면 요일별 배분을 도와드릴게요.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 메시지 입력 영역 (Message input field + Send button) -->
+        <form id="chat-form" class="pt-gutter-md border-t border-outline-variant flex items-center gap-gutter-sm">
+          <label for="chat-input" class="sr-only">상담 메시지 입력</label>
+          <input id="chat-input" type="text" placeholder="학습 고민이나 질문을 입력해 주세요..." class="flex-1 rounded-full border border-outline-variant bg-surface px-gutter-lg py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors duration-state-change ease-state-change">
+          <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg">전송</span>
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('chat-form');
+      var input = document.getElementById('chat-input');
+      var messages = document.getElementById('chat-messages');
+      if (!form || !input || !messages) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = input.value.trim();
+        if (!text) return;
+
+        var wrapper = document.createElement('div');
+        wrapper.className = 'flex items-start justify-end gap-gutter-md self-end max-w-xl';
+
+        var bubble = document.createElement('div');
+        bubble.className = 'rounded-lg bg-primary text-on-primary px-gutter-md py-gutter-md flex flex-col gap-gutter-xs';
+
+        var p = document.createElement('p');
+        p.setAttribute('data-design-text-token', 'body-md');
+        p.className = 'font-body text-body-md text-on-primary text-pretty';
+        p.textContent = text;
+
+        bubble.appendChild(p);
+        wrapper.appendChild(bubble);
+        messages.appendChild(wrapper);
+        input.value = '';
+      });
+    })();
+  </script>
+
+
+</body></html>

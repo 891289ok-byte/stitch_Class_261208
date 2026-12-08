@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>메인 페이지 — 학습 상담 챗봇</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d9ab35f610fe62a3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1868DB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F54BD',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#48245D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F8EEFE',
+        'on-secondary-container': '#48245D',
+        'purple-accent': '#BF63F3',
+        'orange-accent': '#FF613D',
+        'warning': '#A26B00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFFFFF',
+        'on-background': '#292A2E',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#E9F2FE',
+        'surface-container': '#EFF0FF',
+        'surface-container-high': '#F8EEFE',
+        'on-surface': '#292A2E',
+        'on-surface-variant': '#5C5F67',
+        'outline': '#6C6F77',
+        'outline-variant': '#8FB8F6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '44px',
+        'xl': '44px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '36px',
+        'section': '56px',
+        'page-margin': '36px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['63px', { lineHeight: '65px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '50px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '41px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['25px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'JoseonGulim';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.0/ChosunGu.woff') format('woff');
+      font-weight: normal;
+      font-display: swap;
+    }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- 상단 헤더 & 로그인/회원가입 내비게이션 -->
+    <header class="w-full border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="MainPage.html" class="flex items-center gap-gutter-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">학습 상담 챗봇</span>
+        </a>
+
+        <nav aria-label="주요 메뉴" class="flex items-center gap-gutter-lg">
+          <a href="MainPage.html" data-nav-view="home" aria-current="page" data-design-text-token="label-lg" class="font-body text-label-lg text-primary border-b-2 border-primary py-1 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">홈</a>
+          <a href="../chatbot-input/ChatbotInput.html" data-nav-view="chatbot" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface hover:text-primary py-1 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">챗봇상담</a>
+          <a href="../user-info/UserInfoManagement.html" data-nav-view="userinfo" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface hover:text-primary py-1 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">회원정보 관리</a>
+        </nav>
+
+        <nav aria-label="계정 메뉴" class="flex items-center gap-gutter-sm">
+          <a href="../login/Login.html" data-nav-view="login" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full bg-surface-container-lowest text-primary border border-outline-variant px-gutter-lg py-2.5 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">로그인</span>
+          </a>
+          <a href="../signup/SignUp.html" data-nav-view="signup" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-2.5 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">회원가입</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main id="view-home" class="flex-1 flex items-center justify-center px-page-margin py-section">
+      <section class="w-full max-w-5xl flex flex-col items-center text-center gap-gutter-xl">
+        <div class="flex flex-col items-center gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-secondary-container text-on-secondary-container px-gutter-md py-1.5">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">1:1 맞춤형 학습 상담</span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" style="font-family: &#39;JoseonGulim&#39;, &#39;Fraunces&#39;, serif;" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">학습 고민이 생길때, 바로 묻고 답을 찾는<br>상담 챗봇</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">학습 계획 수립부터 공부 방법 고민까지, 지금 바로 챗봇과 대화를 나누며 나에게 맞는 학습 방향을 찾아보세요.</p>
+        </div>
+
+        <!-- 챗봇 서비스 진입점 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-xl rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col items-center gap-gutter-lg">
+          <div class="w-full rounded-md bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm text-left">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">학습 상담 챗봇</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              &#34;안녕하세요! 오늘 어떤 학습 고민이 있으신가요? 목표나 현재 상황을 편하게 말씀해 주세요.&#34;
+            </p>
+          </div>
+
+          <a href="../chatbot-input/ChatbotInput.html" data-nav-view="chatbot" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-xl py-3.5 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">학습 상담 시작하기</span>
+          </a>
+        </article>
+      </section>
+    </main>
+
+    <!-- 챗봇 상담 뷰 (Interact 모드 전환용) -->
+    <main id="view-chatbot" class="hidden flex-1 flex-col max-w-3xl w-full mx-auto px-page-margin py-gutter-xl gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">학습 상담 대화</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">학습 목표, 시간 관리, 과목별 공부법 등 궁금한 내용을 입력해 주세요.</p>
+      </div>
+      <section aria-label="대화 영역" class="flex-1 rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg min-h-96">
+        <div id="inline-chat-messages" class="flex flex-col gap-gutter-lg">
+          <div class="flex items-start gap-gutter-md max-w-xl">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+            </span>
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">학습 상담 챗봇</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">안녕하세요! 오늘 어떤 학습 고민을 함께 나누고 싶으신가요? 시험 대비 계획이나 집중력 관리 등 편하게 질문해 주세요.</p>
+            </div>
+          </div>
+          <div class="flex items-start justify-end gap-gutter-md self-end max-w-xl">
+            <div class="rounded-lg bg-primary text-on-primary px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary text-pretty">기말고사가 3주 남았는데, 여러 과목을 균형 있게 복습하는 주간 학습 계획을 어떻게 세우면 좋을까요?</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-md max-w-xl">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+            </span>
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">학습 상담 챗봇</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">3주 전이라면 1주차에는 핵심 개념 정리, 2주차에는 기출 및 연습 문제 풀이, 3주차에는 오답 복습에 집중하는 3단계 구성이 효과적입니다. 현재 가장 부담이 큰 과목부터 말씀해 주시면 요일별 배분을 도와드릴게요.</p>
+            </div>
+          </div>
+        </div>
+        <form id="inline-chat-form" class="pt-gutter-md border-t border-outline-variant flex items-center gap-gutter-sm">
+          <label for="inline-chat-input" class="sr-only">상담 메시지 입력</label>
+          <input id="inline-chat-input" type="text" placeholder="학습 고민이나 질문을 입력해 주세요..." class="flex-1 rounded-full border border-outline-variant bg-surface px-gutter-lg py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors duration-state-change ease-state-change">
+          <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg">전송</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- 회원정보 관리 뷰 (Interact 모드 전환용) -->
+    <main id="view-userinfo" class="hidden flex-1 max-w-3xl w-full mx-auto px-page-margin py-section flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">사용자 정보 관리</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">등록된 회원 정보를 확인하고 수정하거나 계정을 관리할 수 있습니다.</p>
+      </div>
+      <article class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex items-center gap-gutter-md pb-gutter-md border-b border-outline-variant">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">사용자 정보</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">현재 로그인된 계정의 기본 정보입니다.</p>
+          </div>
+        </header>
+        <dl class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs rounded-md bg-surface-container-low p-gutter-md">
+            <dt data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">이름</dt>
+            <dd id="inline-display-name" data-design-text-token="title-md" class="font-body text-title-md text-on-surface">김지민</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs rounded-md bg-surface-container-low p-gutter-md">
+            <dt data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">이메일</dt>
+            <dd id="inline-display-email" data-design-text-token="title-md" class="font-body text-title-md text-on-surface">jimin.kim@study.kr</dd>
+          </div>
+        </dl>
+      </article>
+      <article class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">계정 정보 수정</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">변경할 정보를 입력한 뒤 저장 버튼을 눌러주세요.</p>
+        </header>
+        <form id="inline-profile-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">이름</span>
+            <input id="inline-input-name" type="text" value="김지민" placeholder="이름을 입력해 주세요" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </label>
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">이메일</span>
+            <input id="inline-input-email" type="email" value="jimin.kim@study.kr" placeholder="example@email.com" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </label>
+          <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+            <button type="submit" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-body text-label-lg hover:bg-primary-container">
+              <span data-design-text-token="label-lg">정보 저장</span>
+            </button>
+          </footer>
+        </form>
+      </article>
+      <article class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">계정 탈퇴</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">회원 탈퇴를 진행하면 계정 정보가 삭제되며 복구할 수 없습니다.</p>
+        </div>
+        <button type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-error text-on-error px-gutter-lg py-3 font-body text-label-lg hover:opacity-90 shrink-0">
+          <span data-design-text-token="label-lg">회원 탈퇴</span>
+        </button>
+      </article>
+    </main>
+
+    <!-- 로그인 뷰 (Interact 모드 전환용) -->
+    <main id="view-login" class="hidden flex-1 items-center justify-center px-page-margin py-section">
+      <article class="w-full max-w-md rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs text-center">
+          <h1 data-design-text-token="headline-md" class="font-body text-headline-md text-on-surface">로그인</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">계정 정보를 입력하여 서비스를 이용해 주세요.</p>
+        </header>
+        <form data-inline-auth="chatbot" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">이메일</span>
+            <input type="email" required placeholder="example@email.com" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </label>
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">비밀번호</span>
+            <input type="password" required placeholder="비밀번호를 입력해 주세요" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </label>
+          <button type="submit" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-body text-label-lg hover:bg-primary-container">
+            <span data-design-text-token="label-lg">로그인</span>
+          </button>
+        </form>
+        <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-center gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">아직 계정이 없으신가요?</span>
+          <a href="../signup/SignUp.html" data-nav-view="signup" data-design-text-token="label-lg" class="font-body text-label-lg text-primary hover:underline">회원가입</a>
+        </footer>
+      </article>
+    </main>
+
+    <!-- 회원가입 뷰 (Interact 모드 전환용) -->
+    <main id="view-signup" class="hidden flex-1 items-center justify-center px-page-margin py-section">
+      <article class="w-full max-w-md rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs text-center">
+          <h1 data-design-text-token="headline-md" class="font-body text-headline-md text-on-surface">회원가입</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">새 계정을 등록하고 학습 상담을 시작해 보세요.</p>
+        </header>
+        <form data-inline-auth="login" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">이름</span>
+            <input type="text" required placeholder="이름을 입력해 주세요" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </label>
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">이메일</span>
+            <input type="email" required placeholder="example@email.com" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </label>
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">비밀번호</span>
+            <input type="password" required placeholder="비밀번호를 입력해 주세요" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </label>
+          <button type="submit" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-body text-label-lg hover:bg-primary-container">
+            <span data-design-text-token="label-lg">회원가입</span>
+          </button>
+        </form>
+        <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-center gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">이미 계정이 있으신가요?</span>
+          <a href="../login/Login.html" data-nav-view="login" data-design-text-token="label-lg" class="font-body text-label-lg text-primary hover:underline">로그인</a>
+        </footer>
+      </article>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="w-full border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">학습 상담 챗봇 웹 서비스</span>
+        <a href="../user-info/UserInfoManagement.html" data-nav-view="userinfo" data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">사용자 정보 관리</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var views = {
+        home: document.getElementById('view-home'),
+        chatbot: document.getElementById('view-chatbot'),
+        userinfo: document.getElementById('view-userinfo'),
+        login: document.getElementById('view-login'),
+        signup: document.getElementById('view-signup')
+      };
+
+      function switchView(target) {
+        if (!views[target]) return;
+        Object.keys(views).forEach(function (key) {
+          var el = views[key];
+          if (!el) return;
+          if (key === target) {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+          } else {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+          }
+        });
+
+        document.querySelectorAll('nav[aria-label="주요 메뉴"] a[data-nav-view]').forEach(function (link) {
+          var isMatch = link.getAttribute('data-nav-view') === target;
+          if (isMatch) {
+            link.setAttribute('aria-current', 'page');
+            link.classList.remove('text-on-surface', 'hover:text-primary', 'rounded-sm');
+            link.classList.add('text-primary', 'border-b-2', 'border-primary');
+          } else {
+            link.removeAttribute('aria-current');
+            link.classList.remove('text-primary', 'border-b-2', 'border-primary');
+            link.classList.add('text-on-surface', 'hover:text-primary', 'rounded-sm');
+          }
+        });
+      }
+
+      function isEmbeddedPreview() {
+        if (window.location.protocol === 'about:' || window.location.protocol === 'blob:') return true;
+        try {
+          return window.self !== window.top;
+        } catch (err) {
+          return true;
+        }
+      }
+
+      document.addEventListener('click', function (e) {
+        var link = e.target && e.target.closest ? e.target.closest('a[data-nav-view]') : null;
+        if (!link) return;
+        if (isEmbeddedPreview()) {
+          e.preventDefault();
+          switchView(link.getAttribute('data-nav-view'));
+          window.scrollTo(0, 0);
+        }
+      });
+
+      document.querySelectorAll('form[data-inline-auth]').forEach(function (form) {
+        form.addEventListener('submit', function (e) {
+          if (isEmbeddedPreview()) {
+            e.preventDefault();
+            switchView(form.getAttribute('data-inline-auth'));
+            window.scrollTo(0, 0);
+          }
+        });
+      });
+
+      var chatForm = document.getElementById('inline-chat-form');
+      var chatInput = document.getElementById('inline-chat-input');
+      var chatMessages = document.getElementById('inline-chat-messages');
+      if (chatForm && chatInput && chatMessages) {
+        chatForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var text = chatInput.value.trim();
+          if (!text) return;
+          var wrapper = document.createElement('div');
+          wrapper.className = 'flex items-start justify-end gap-gutter-md self-end max-w-xl';
+          var bubble = document.createElement('div');
+          bubble.className = 'rounded-lg bg-primary text-on-primary px-gutter-md py-gutter-md flex flex-col gap-gutter-xs';
+          var p = document.createElement('p');
+          p.className = 'font-body text-body-md text-on-primary text-pretty';
+          p.textContent = text;
+          bubble.appendChild(p);
+          wrapper.appendChild(bubble);
+          chatMessages.appendChild(wrapper);
+          chatInput.value = '';
+        });
+      }
+
+      var profileForm = document.getElementById('inline-profile-form');
+      var inputName = document.getElementById('inline-input-name');
+      var inputEmail = document.getElementById('inline-input-email');
+      var displayName = document.getElementById('inline-display-name');
+      var displayEmail = document.getElementById('inline-display-email');
+      if (profileForm) {
+        profileForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (inputName && displayName && inputName.value.trim()) displayName.textContent = inputName.value.trim();
+          if (inputEmail && displayEmail && inputEmail.value.trim()) displayEmail.textContent = inputEmail.value.trim();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
