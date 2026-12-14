@@ -52,19 +52,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
     id: 'starter-1',
     role: 'assistant',
     content:
-      '안녕하세요! 오늘 어떤 학습 고민을 함께 나누고 싶으신가요? 시험 대비 계획이나 집중력 관리 등 편하게 질문해 주세요.',
-  },
-  {
-    id: 'starter-2',
-    role: 'user',
-    content:
-      '기말고사가 3주 남았는데, 여러 과목을 균형 있게 복습하는 주간 학습 계획을 어떻게 세우면 좋을까요?',
-  },
-  {
-    id: 'starter-3',
-    role: 'assistant',
-    content:
-      '3주 전이라면 1주차에는 핵심 개념 정리, 2주차에는 기출 및 연습 문제 풀이, 3주차에는 오답 복습에 집중하는 3단계 구성이 효과적입니다. 현재 가장 부담이 큰 과목부터 말씀해 주시면 요일별 배분을 도와드릴게요.',
+      '안녕하세요! 오늘 어떤 학습 고민을 함께 나누고 싶으신가요? 궁금한 내용을 편하게 질문해 주세요.',
   },
 ];
 
@@ -440,35 +428,50 @@ export default function App() {
       createdAt: now,
     };
 
-    const historyForApi = messages.slice(-16).map((m) => ({
-      role: m.role,
-      content: m.content,
-    }));
-
     setMessages((prev) => [...prev, userMessage]);
     setIsSending(true);
 
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch('https://cavalry-getaway-chute.ngrok-free.dev/mentor/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'ngrok-skip-browser-warning': 'true',
+        },
         body: JSON.stringify({
-          message: content,
-          history: historyForApi,
+          session_id: 'student_1',
+          question: content,
         }),
       });
 
-      const data = (await response.json()) as { reply?: string; error?: string };
-      if (!response.ok || !data.reply) {
-        throw new Error(data.error || '상담 답변을 받아오지 못했습니다.');
+      if (!response.ok) {
+        let detail = '';
+        try {
+          const text = await response.text();
+          if (text) detail = ` - ${text.slice(0, 120)}`;
+        } catch {
+          // Ignore response body read failure
+        }
+        throw new Error(`HTTP ${response.status} ${response.statusText}${detail}`);
       }
 
-      const replyContent = sanitizeContent(data.reply);
+      let data: { answer?: unknown };
+      try {
+        data = (await response.json()) as { answer?: unknown };
+      } catch {
+        throw new Error('서버 응답을 JSON으로 해석하지 못했습니다.');
+      }
+
+      const answerText = typeof data?.answer === 'string' ? sanitizeContent(data.answer) : '';
+      if (!answerText) {
+        throw new Error('서버 응답 JSON에 answer 필드 값이 없습니다.');
+      }
+
       const replyId = `msg_${Date.now()}_a`;
       const assistantMessage: ChatMessage = {
         id: replyId,
         role: 'assistant',
-        content: replyContent,
+        content: answerText,
         createdAt: Date.now(),
       };
 
@@ -476,14 +479,14 @@ export default function App() {
 
       if (firebaseUser && firebaseUser.emailVerified) {
         await persistMessageToFirestore(firebaseUser.uid, userMessage.id, 'user', content);
-        await persistMessageToFirestore(firebaseUser.uid, replyId, 'assistant', replyContent);
+        await persistMessageToFirestore(firebaseUser.uid, replyId, 'assistant', answerText);
       }
     } catch (err) {
-      const msg =
-        err instanceof Error
+      const reason =
+        err instanceof Error && err.message
           ? err.message
-          : '메시지 전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.';
-      setChatError(msg);
+          : '알 수 없는 네트워크 오류가 발생했습니다.';
+      setChatError(`통신 오류가 발생했습니다: ${reason}`);
     } finally {
       setIsSending(false);
     }
